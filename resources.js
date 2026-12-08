@@ -1,10 +1,16 @@
-// Add the public arXiv URL once the preprint has an identifier.
-const paperURL = '';
-if (paperURL.startsWith('https://')) {
-  const paper = document.getElementById('paper-link');
-  paper.href = paperURL;
-  paper.target = '_blank';
-  paper.rel = 'noopener';
-  paper.removeAttribute('aria-disabled');
-  paper.querySelector('small').textContent = 'arXiv';
+// Set a resource URL when its public release is available.
+const resources = [
+  {id: 'paper-link', url: '', label: 'arXiv'},
+  {id: 'github-link', url: '', label: 'GitHub'},
+  {id: 'hf-link', url: '', label: 'Hugging Face'},
+];
+for (const resource of resources) {
+  if (resource.url.startsWith('https://')) {
+    const link = document.getElementById(resource.id);
+    link.href = resource.url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.removeAttribute('aria-disabled');
+    link.querySelector('small').textContent = resource.label;
+  }
 }

@@ -6,6 +6,6 @@ Open `index.html` for the offline site. The hero includes the shared-office over
 
 After editing the explorer manifest or a program, run `python tools/build_explorer.py` to refresh the catalog used by offline browsers.
 
-Edit the model rows in `results-data.js` to update the table. Each task keeps its native metric and direction. Add the public arXiv URL in `resources.js` once assigned.
+Edit the model rows in `results-data.js` to update the table. Each task keeps its native metric and direction. Enable the Paper, Code and CVI-Bench buttons in `resources.js` as their public URLs become available.
 
-Case images and benchmark targets derive from their respective datasets. See the [dataset card](https://huggingface.co/datasets/RiverZ/CVI-Bench) for source attribution and reuse terms.
+Case images and benchmark targets derive from their respective datasets. See the [dataset credits](credits.html) for source attribution and reuse terms.
