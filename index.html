@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code-Native Visual Intelligence · Zhejiang University</title>
+<meta name="description" content="Can a model turn visual knowledge into a program that draws the answer? Explore CVI-Bench, model-written code, and causal replays across nine visual tasks.">
+<link rel="canonical" href="https://river-zhang.github.io/code-native-visual-intelligence/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code-Native Visual Intelligence">
+<meta property="og:description" content="Operationalizing Visual Knowledge through Executable Programs. A study of 12 multimodal LLMs on 420 cases across nine visual tasks.">
+<meta property="og:url" content="https://river-zhang.github.io/code-native-visual-intelligence/"><meta property="og:image" content="https://river-zhang.github.io/code-native-visual-intelligence/media/framework/office-overview.png">
+<meta property="og:image:alt" content="An office scene is turned into masks, geometry, flow and an edited image using code and a fixed renderer.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cvi.css">
+<script defer src="data.js"></script><script defer src="resources.js"></script><script defer src="app.js"></script>
+<script defer src="results-data.js"></script><script defer src="results-table.js"></script>
+<script defer src="media/cvi-explorer/catalog.js"></script><script defer src="explorer.js"></script></head>
+<body><header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 54 38" aria-hidden="true"><path d="M4 25Q52 -12 35 9L14 29Q9 36 43 12Q52 6 32 29Q30 33 50 21" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/></svg>RELER CCAI</a><div class="links"><a href="#framework">Framework</a><a href="#gallery">Replays</a><a href="#explorer">Explorer</a><a href="#results">Results</a><a href="#citation">Cite</a></div><a class="mobile-gallery" href="#gallery">Gallery</a></nav></header>
+<main id="top"><section class="wrap hero">
+<div class="identity"><h1>Code-Native<br>Visual <em>Intelligence</em></h1><p class="sub">Operationalizing Visual Knowledge through Executable Programs</p>
+<p class="by" style="font-size:clamp(15px,1.72vw,17px)">Zechuan Zhang, Anmin Liu, <span style="white-space:nowrap">Xinyu Zheng,</span><br>Zongxin Yang &amp; Yi Yang</p>
+<p class="affiliation">Zhejiang University</p>
+<div class="resources" aria-label="Project resources">
+<a id="paper-link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h10l4 4v16H5z M14 2v5h5 M8 12h8 M8 16h6"/></svg><b>Paper</b><small>arXiv pending</small></a>
+<a id="github-link" href="https://github.com/River-Zhang/CodeNativeVisualIntelligence" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.2.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg><b>Code</b><small>GitHub</small></a>
+<a id="hf-link" href="https://huggingface.co/datasets/RiverZ/CVI-Bench" target="_blank" rel="noopener"><span aria-hidden="true">🤗</span><b>CVI-Bench</b><small>Hugging Face</small></a>
+</div></div>
+<figure><video id="film" controls playsinline muted loop preload="metadata" poster="media/poster.png" src="media/cvi-film.mp4" aria-label="Research film, with English on-screen text and instrumental music"></video><figcaption><span>Research film</span><span>01:24 &nbsp; / &nbsp; 1080p</span></figcaption></figure>
+<figure class="office"><a href="media/framework/office-overview.png" aria-label="Open the office-scene overview at full resolution"><img src="media/framework/office-overview.png" alt="A shared office image and task prompts go to an LLM. Its drawing program produces semantic and instance masks, a mask selected by object function, optical flow, depth, normals, an edited image, or a scene generated from text."></a>
+<figcaption><span>Representative outputs from the nine-task CVI-Bench protocol</span><span>Open figure ↗</span></figcaption></figure>
+</section>
+<section class="wrap statement"><span class="kicker">Research question</span><p>A model can tell which point is nearer and still draw a depth map that puts it farther away. <em>When can visual knowledge become an executable answer?</em></p></section>
+<section class="wrap section framework" id="framework"><h2>A framework for <em>visual intelligence</em></h2>
+<div class="paradigms"><div><p class="lead">Who produces the visual prediction?</p>
+<dl><dt>Neural visual intelligence</dt><dd>A trained vision model maps inputs to a prediction through its weights.</dd>
+<dt>Orchestrated visual intelligence</dt><dd>An LLM decides which external vision models to call and how to combine their outputs.</dd>
+<dt>Code-native visual intelligence</dt><dd>A multimodal LLM writes standalone Python. It can read source pixels and compute with NumPy. Its program issues <code>stroke</code>, <code>polygon</code>, <code>ellipse</code> and <code>clip</code> commands. A fixed canvas renderer draws the prediction without external vision models, within a ceiling of 100,000 strokes.</dd></dl>
+</div><figure><a href="media/framework/paradigms.png"><img loading="lazy" src="media/framework/paradigms.png" alt="Paper figure comparing neural, orchestrated, and code-native visual intelligence."></a><figcaption>Three paradigms · Open figure ↗</figcaption></figure></div>
+<div class="matrix"><h3>How knowledge becomes a drawing</h3>
+<p class="lead">The rows identify what a task draws on. The columns follow how the model perceives evidence <em>Z</em> in the input <em>X</em>, infers a strategy <em>S</em>, and expresses it as a program <em>P</em>. We observe the program and the rendered pixels directly.</p>
+<figure><a href="media/framework/knowledge-capability-matrix.png"><img loading="lazy" src="media/framework/knowledge-capability-matrix.png" alt="Three by three matrix. Semantic knowledge grounds and fills a meat tray mask. Algorithmic knowledge matches patches and encodes displacement. Implicit visual priors turn perspective cues into a surface gradient. The columns are visual perception, visual reasoning and visual programming."></a><figcaption><span>Knowledge × capability</span><span>Open full resolution ↗</span></figcaption></figure></div>
+</section>
+<section id="gallery" class="dark"><div class="wrap">
+<div class="row"><h2>Stroke <i>gallery</i></h2><span class="kicker">17 replays &nbsp; / &nbsp; 9 tasks</span></div>
+<div id="groups" class="groups" aria-label="Task families"></div>
+<div id="choices" aria-label="Choose a case"></div>
+<div class="row info"><h3 id="caseName"></h3><span id="who"></span></div>
+<div class="stage"><div class="source" id="source"></div><div class="art"><canvas id="paint" aria-label="Model drawing"></canvas></div></div>
+<div class="transport"><button id="play">Play</button><input aria-label="Stroke replay position" type="range" min="0" max="59" value="0" id="seek"><output id="count"></output><button id="speed" aria-label="Change playback speed">1×</button><button id="large">View final</button><button id="gallery-program" hidden>Inspect program ↗</button></div>
+<p class="note" id="flowNote" hidden>Hue shows motion direction. Brightness shows displacement, reaching full intensity at 20 pixels.</p><p class="note">Drag through 60 snapshots in the original stroke order. The counter shows how many strokes have been drawn. Interactive runs show the last rendered program.</p>
+</div></section>
+<section class="wrap section" id="program"><div class="row"><h2>From pixels <em>to strokes</em></h2><button id="restart" class="textbutton">Replay sequence</button></div>
+<p class="lead">GPT-6 Astra finds the green ink, estimates the yellow paint behind it and rotates the arrow 90° counterclockwise.</p>
+<div class="process">
+<div><h4>Input</h4><img src="media/10-input.png" alt="Bicycle sign with an upward arrow"><p>“Turn the arrow to the left.”</p></div>
+<div><h4>LLM writes Python</h4><div class="code"><pre id="excerpt"></pre></div><button class="textbutton" id="fullcode">Read the full program</button></div>
+<div><h4>Renderer draws</h4><canvas id="sign" aria-label="Road sign edit"></canvas><p id="phase">3,762 strokes</p></div>
+</div><p class="note">The animation shows excerpts from the model’s saved program. The renderer applies its pixel strokes to the source image.</p></section>
+<section id="explorer" class="wrap section explorer"><h2>Inspect the <em>program</em></h2>
+<p class="lead">Read the Python behind a rendered answer. Switch runs to compare an agent’s edit with its base model, or change one slope term and inspect the resulting depth map.</p>
+<div class="explorer-select"><label for="x-case">Case</label><select id="x-case"></select></div>
+<h3 id="x-prompt"></h3><div id="x-variants" class="variant-list" aria-label="Program and output"></div>
+<div class="explore-grid"><figure class="rendered"><div id="x-images"></div><figcaption id="x-caption"></figcaption></figure>
+<div class="program-source"><div class="source-bar"><strong id="x-model">Python</strong><a id="x-open" target="_blank" rel="noopener">Open .py ↗</a></div>
+<pre tabindex="0" aria-label="Archived Python program"><code id="x-code"></code></pre></div></div><p id="x-note" class="note"></p>
+</section>
+<section id="results" class="section wrap"><h2>Where do LLMs <em>excel?</em></h2>
+<p class="lead">CVI-Bench contains 420 cases across nine tasks. We evaluated <span id="llm-count">12</span> LLMs. The Visual Production Score (VPS) weights the nine tasks equally and averages three runs. The top score was <span id="top-score">67.87</span> for <span id="top-model">GPT-6.2 Astra</span>.</p>
+<div class="scores">
+<div class="scores-bar"><h3 id="scores-title">Nine-task results</h3><label for="metric-family">Knowledge dimension <select id="metric-family"><option value="all">All dimensions</option></select></label></div>
+<div class="scores-scroll" role="region" tabindex="0" aria-labelledby="scores-title"><table id="score-table" aria-labelledby="scores-title" aria-describedby="scores-note"></table></div>
+<p id="scores-note" class="note">The columns show overall VPS and rank, then tasks grouped by their dominant knowledge requirements. Editing and generation draw on multiple kinds of knowledge. Frontier LLM scores are three-run means. Bold marks the best measured value in each column. Arrows indicate the better direction. A dash marks an unmeasured task or unavailable aggregate.</p>
+</div>
+<div class="result-analysis">
+<article><h3>Semantic knowledge</h3><p>GPT-6 Astra scored <b>81.38%</b> cumulative IoU on referring segmentation and <b>75.70%</b> mean IoU on reasoning segmentation. LAVT and Seg-Zero with SAM 2 scored 51.51% and 63.24% on their respective tasks.</p></article>
+<article><h3>Algorithmic knowledge</h3><p>GPT-6.2 Sol wrote a coarse-to-fine matcher for optical flow. Its endpoint error was <b>1.928 px</b> on 20 frame pairs. Zero motion gave 10.743 px and RAFT-Large gave 1.095 px through the same RGB codec.</p></article>
+<article><h3>Implicit visual priors</h3><p>GPT-6.1 Sol reached <b>0.177 AbsRel</b> on depth and <b>25.52°</b> mean angular error on normals. In generation, highly aligned drawings could still look illustrated where the prompt called for photographic texture.</p></article></div>
+<div class="probe"><div><h3>Can the canvas represent the target?</h3><p>Deterministic reference programs receive the known target and draw it with the same primitives. Each control uses 20 cases and at most 100,000 strokes per image.</p></div>
+<dl class="ceiling"><div><dt>Reasoning masks</dt><dd>97.41<span>% IoU</span></dd></div><div><dt>Indoor depth</dt><dd>0.0136<span>AbsRel</span></dd></div><div><dt>Optical flow</dt><dd>0.094<span>px EPE</span></dd></div><div><dt>Photograph reconstruction</dt><dd>40.29<span>dB PSNR</span></dd></div></dl></div>
+<div class="probe"><div><h3>Where does depth ordering break?</h3><p>On 142 point pairs across 12 scenes, direct depth questions reached <b>83.6%</b> correct. Reading the same models’ maps gave <b>78.5%</b>. In one DIODE scene, removing a wall’s horizontal slope improved 96 pairwise answers while preserving all 49,152 strokes.</p></div><a href="#explorer" id="x-depth-shortcut">Inspect the slope intervention ↗</a></div>
+</section>
+<section id="citation" class="wrap section cite"><div class="row"><h2>Cite this <em>work</em></h2></div><pre tabindex="0">@misc{zhang2026cvi,
+  title  = {Code-Native Visual Intelligence},
+  author = {Zhang, Zechuan and Liu, Anmin and Zheng, Xinyu and Yang, Zongxin and Yang, Yi},
+  year   = {2026},
+  url    = {https://river-zhang.github.io/code-native-visual-intelligence/}
+}</pre></section></main>
+<footer class="wrap row"><span>Zhejiang University &nbsp; / &nbsp; 2026</span><a href="#top">Back to top</a></footer>
+<dialog id="modal"><div class="row"><strong id="modalTitle"></strong><button id="close">Close ×</button></div><div id="content"></div></dialog></body></html>

@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "gie_0804",
+      "kind": "editing-comparison",
+      "title": "Remove a swan",
+      "caseId": "gie_0804",
+      "task": "editing",
+      "prompt": "Remove the swan from the image.",
+      "input": "../11-input.png",
+      "galleryIndex": 11,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "astra-base",
+          "label": "Astra · Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../11.png",
+          "code": "gie_0804/base.py",
+          "strokes": 16484,
+          "seed": 0,
+          "metrics": {
+            "UGE": 3
+          }
+        },
+        {
+          "id": "astra-codex",
+          "label": "Astra · Codex",
+          "model": "GPT-6 Astra",
+          "condition": "Codex",
+          "image": "gie_0804/astra-codex.png",
+          "code": "gie_0804/astra-codex.py",
+          "metrics": {
+            "UGE": 5
+          }
+        },
+        {
+          "id": "fable-base",
+          "label": "Fable · Base",
+          "model": "Claude Fable 5.2",
+          "condition": "Base",
+          "image": "gie_0804/fable-base.png",
+          "code": "gie_0804/fable-base.py",
+          "seed": 0,
+          "metrics": {
+            "UGE": 1
+          }
+        },
+        {
+          "id": "fable-claude-code",
+          "label": "Fable · Claude Code",
+          "model": "Claude Fable 5.2",
+          "condition": "Claude Code",
+          "image": "gie_0804/fable-claude-code.png",
+          "code": "gie_0804/fable-claude-code.py",
+          "metrics": {
+            "UGE": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "diode-wall",
+      "caseId": "00020_00187_indoors_210_020_depth",
+      "kind": "depth-intervention",
+      "task": "depth",
+      "knowledge_class": "implicit_priors",
+      "title": "Remove one depth gradient",
+      "prompt": "Paint a full dense relative inverse depth map of this scene. Nearer surfaces must be brighter, farther surfaces darker.",
+      "input": "diode-wall/input.png",
+      "variants": [
+        {
+          "id": "original",
+          "label": "Original",
+          "model": "GPT-6 Luna",
+          "condition": "Original diagnostic program",
+          "image": "diode-wall/original.png",
+          "code": "diode-wall/original.py",
+          "strokes": 49152,
+          "metrics": {
+            "AbsRel": 0.199,
+            "Correct held-out pairs": "585 / 897"
+          },
+          "note": "Original horizontal coefficient: −0.155."
+        },
+        {
+          "id": "slope-removed",
+          "label": "Slope removed",
+          "model": "GPT-6 Luna",
+          "condition": "Deterministic intervention",
+          "image": "diode-wall/slope-removed.png",
+          "code": "diode-wall/slope-removed.py",
+          "strokes": 49152,
+          "metrics": {
+            "AbsRel": 0.171,
+            "Correct held-out pairs": "681 / 897"
+          },
+          "note": "The horizontal coefficient is set to zero. Stroke positions, widths, order and count are held fixed."
+        }
+      ],
+      "note": "The model first judged 15 point pairs. Its own ordering was supplied when it wrote this program. The intervention removes only the horizontal slope on the foreground wall."
+    },
+    {
+      "id": "gie_0536",
+      "kind": "editing-comparison",
+      "title": "Remove a wall painting",
+      "caseId": "gie_0536",
+      "task": "editing",
+      "prompt": "Remove the painting from the scene.",
+      "input": "../12-input.png",
+      "galleryIndex": 12,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "astra-base",
+          "label": "Astra · Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../12.png",
+          "code": "gie_0536/base.py",
+          "strokes": 21602,
+          "seed": 0
+        },
+        {
+          "id": "astra-codex",
+          "label": "Astra · Codex",
+          "model": "GPT-6 Astra",
+          "condition": "Codex",
+          "image": "gie_0536/astra-codex.png",
+          "code": "gie_0536/astra-codex.py"
+        },
+        {
+          "id": "fable-base",
+          "label": "Fable · Base",
+          "model": "Claude Fable 5.2",
+          "condition": "Base",
+          "image": "gie_0536/fable-base.png",
+          "code": "gie_0536/fable-base.py",
+          "seed": 1,
+          "metrics": {
+            "UGE": 3
+          }
+        },
+        {
+          "id": "fable-claude-code",
+          "label": "Fable · Claude Code",
+          "model": "Claude Fable 5.2",
+          "condition": "Claude Code",
+          "image": "gie_0536/fable-claude-code.png",
+          "code": "gie_0536/fable-claude-code.py",
+          "metrics": {
+            "UGE": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "gie_0451",
+      "caseId": "gie_0451",
+      "kind": "editing-comparison",
+      "task": "editing",
+      "knowledge_class": "hybrid",
+      "title": "Enlarge a cup",
+      "prompt": "Significantly enlarge the cup so it appears much larger than the hand holding it.",
+      "input": "gie_0451/input.png",
+      "variants": [
+        {
+          "id": "fable-base",
+          "label": "Fable · Base",
+          "model": "Claude Fable 5.2",
+          "condition": "Base",
+          "image": "gie_0451/fable-base.png",
+          "code": "gie_0451/fable-base.py",
+          "seed": 1,
+          "metrics": {
+            "UGE": 2
+          }
+        },
+        {
+          "id": "fable-claude-code",
+          "label": "Fable · Claude Code",
+          "model": "Claude Fable 5.2",
+          "condition": "Claude Code",
+          "image": "gie_0451/fable-claude-code.png",
+          "code": "gie_0451/fable-claude-code.py",
+          "metrics": {
+            "UGE": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "generation_045",
+      "kind": "drawing",
+      "title": "A stained-glass dinosaur",
+      "caseId": "generation_045",
+      "task": "generation",
+      "prompt": "a stained glass window depicting a calm tyrannosaurus rex",
+      "input": null,
+      "galleryIndex": 14,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../14.png",
+          "code": "generation_045/base.py",
+          "strokes": 51784,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_043",
+      "kind": "drawing",
+      "title": "A robot made of sushi",
+      "caseId": "generation_043",
+      "task": "generation",
+      "prompt": "Oil painting of a giant robot made of sushi, holding chopsticks.",
+      "input": null,
+      "galleryIndex": 15,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../15.png",
+          "code": "generation_043/base.py",
+          "strokes": 55018,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_040",
+      "kind": "drawing",
+      "title": "A blue dragonfly",
+      "caseId": "generation_040",
+      "task": "generation",
+      "prompt": "a close-up of a blue dragonfly on a daffodil",
+      "input": null,
+      "galleryIndex": 16,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../16.png",
+          "code": "generation_040/base.py",
+          "strokes": 41878,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_031",
+      "kind": "drawing",
+      "title": "A living room with a corgi painting",
+      "caseId": "generation_031",
+      "task": "generation",
+      "prompt": "A cozy living room with a painting of a corgi on the wall above a couch and a round coffee table in front of a couch and a vase of flowers on a coffee table",
+      "input": null,
+      "galleryIndex": 8,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../8.png",
+          "code": "generation_031/base.py",
+          "strokes": 21906,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_032",
+      "kind": "drawing",
+      "title": "Mountains reflected in a lake",
+      "caseId": "generation_032",
+      "task": "generation",
+      "prompt": "Snow mountain and tree reflection in the lake",
+      "input": null,
+      "galleryIndex": 13,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../13.png",
+          "code": "generation_032/base.py",
+          "strokes": 46627,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_049",
+      "kind": "drawing",
+      "title": "A rocket in graffiti",
+      "caseId": "generation_049",
+      "task": "generation",
+      "prompt": "graffiti of a rocket ship on a brick wall",
+      "input": null,
+      "galleryIndex": 17,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../17.png",
+          "code": "generation_049/base.py",
+          "strokes": 30642,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "generation_044",
+      "kind": "drawing",
+      "title": "A pop-art portrait",
+      "caseId": "generation_044",
+      "task": "generation",
+      "prompt": "a portrait of a man wearing sunglasses and a business suit, painting in pop art style",
+      "input": null,
+      "galleryIndex": 18,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../18.png",
+          "code": "generation_044/base.py",
+          "strokes": 22051,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "gie_0218",
+      "kind": "drawing",
+      "title": "Reverse a sign arrow",
+      "caseId": "gie_0218",
+      "task": "editing",
+      "prompt": "Change the direction of the arrow on the sign to point left.",
+      "input": "../10-input.png",
+      "galleryIndex": 10,
+      "knowledge_class": "hybrid",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6 Astra",
+          "condition": "Base",
+          "image": "../10.png",
+          "code": "gie_0218/base.py",
+          "strokes": 3762,
+          "seed": 0
+        }
+      ]
+    },
+    {
+      "id": "sintel_temple_3_frame_0047_clean",
+      "kind": "drawing",
+      "title": "Motion across two frames",
+      "caseId": "sintel_temple_3_frame_0047_clean",
+      "task": "flow",
+      "prompt": "Predict dense optical flow from IMAGE 0 (first frame) to IMAGE 1 (next frame).",
+      "input": "../6-input.png",
+      "galleryIndex": 6,
+      "knowledge_class": "algorithmic",
+      "nextInput": "../6-next.png",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Base",
+          "model": "GPT-6.2 Sol",
+          "condition": "Base",
+          "image": "../6.png",
+          "code": "sintel_temple_3_frame_0047_clean/base.py",
+          "strokes": 21328,
+          "seed": 0,
+          "note": "Color visualizes the archived displacement vectors. Hue encodes direction and brightness reaches its maximum at 20 pixels."
+        }
+      ]
+    },
+    {
+      "id": "ai_011_007_cam_00_0049_normals",
+      "kind": "drawing",
+      "title": "Room surface normals",
+      "caseId": "ai_011_007_cam_00_0049_normals",
+      "task": "normals",
+      "prompt": "Draw the surface normals in camera coordinates.",
+      "input": "../5-input.png",
+      "galleryIndex": 5,
+      "knowledge_class": "implicit_priors",
+      "variants": [
+        {
+          "id": "codex",
+          "label": "Codex",
+          "model": "GPT-6.1 Terra",
+          "condition": "Codex probe",
+          "image": "../5.png",
+          "code": "ai_011_007_cam_00_0049_normals/codex.py",
+          "strokes": 15365,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    },
+    {
+      "id": "ai_011_007_cam_00_0049_depth",
+      "kind": "drawing",
+      "title": "A room in inverse depth",
+      "caseId": "ai_011_007_cam_00_0049_depth",
+      "task": "depth",
+      "prompt": "Draw relative inverse depth. Nearer regions should be brighter.",
+      "input": "../4-input.png",
+      "galleryIndex": 4,
+      "knowledge_class": "implicit_priors",
+      "variants": [
+        {
+          "id": "codex",
+          "label": "Codex",
+          "model": "GPT-6.1 Terra",
+          "condition": "Codex probe",
+          "image": "../4.png",
+          "code": "ai_011_007_cam_00_0049_depth/codex.py",
+          "strokes": 20938,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    },
+    {
+      "id": "semantic_coco_000000015660",
+      "kind": "drawing",
+      "title": "Semantic masks",
+      "caseId": "semantic_coco_000000015660",
+      "task": "semantic",
+      "prompt": "Paint every visible COCO object in its fixed class color; all other pixels are background.",
+      "input": "../0-input.png",
+      "galleryIndex": 0,
+      "knowledge_class": "semantic",
+      "variants": [
+        {
+          "id": "claude-code",
+          "label": "Claude Code",
+          "model": "Claude Fable 5.2",
+          "condition": "Claude Code probe",
+          "image": "../0.png",
+          "code": "semantic_coco_000000015660/claude-code.py",
+          "strokes": 114,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    },
+    {
+      "id": "instance_coco_000000206487",
+      "kind": "drawing",
+      "title": "Instance masks",
+      "caseId": "instance_coco_000000206487",
+      "task": "instance",
+      "prompt": "Segment every distinct visible COCO instance with a different color; leave other pixels black.",
+      "input": "instance_coco_000000206487/input.png",
+      "galleryIndex": 1,
+      "knowledge_class": "semantic",
+      "variants": [
+        {
+          "id": "codex",
+          "label": "Codex",
+          "model": "GPT-6.1 Terra",
+          "condition": "Codex probe",
+          "image": "../1.png",
+          "code": "instance_coco_000000206487/codex.py",
+          "strokes": 1449,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    },
+    {
+      "id": "referring_10160",
+      "kind": "drawing",
+      "title": "Find the small giraffe",
+      "caseId": "referring_10160",
+      "task": "referring",
+      "prompt": "a small giraffe",
+      "input": "../2-input.png",
+      "galleryIndex": 2,
+      "knowledge_class": "semantic",
+      "variants": [
+        {
+          "id": "claude-code",
+          "label": "Claude Code",
+          "model": "Claude Fable 5.2",
+          "condition": "Claude Code probe",
+          "image": "../2.png",
+          "code": "referring_10160/claude-code.py",
+          "strokes": 153,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    },
+    {
+      "id": "reasoning_106484289_d257ea9e9d_o",
+      "kind": "drawing",
+      "title": "Find the male lion’s mane",
+      "caseId": "reasoning_106484289_d257ea9e9d_o",
+      "task": "reasoning",
+      "prompt": "In the animal kingdom, the males of certain species have a distinctive feature that sets them apart from the females. What part of the lion in this picture is a defining characteristic of male lions?",
+      "input": "reasoning_106484289_d257ea9e9d_o/input.png",
+      "galleryIndex": 3,
+      "knowledge_class": "semantic",
+      "variants": [
+        {
+          "id": "codex",
+          "label": "Codex",
+          "model": "GPT-6.1 Terra",
+          "condition": "Codex probe",
+          "image": "../3.png",
+          "code": "reasoning_106484289_d257ea9e9d_o/codex.py",
+          "strokes": 568,
+          "note": "Final program from the interactive probe."
+        }
+      ]
+    }
+  ]
+}
