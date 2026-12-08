@@ -68,6 +68,7 @@
   }
   new MutationObserver(linkGallery).observe(byId('choices'),{attributes:true,childList:true,subtree:true,attributeFilter:['aria-pressed']});
   linkGallery();
+  byId('office-referring').addEventListener('click', () => select(cases.find(c => c.caseId === 'referring_10160')));
   byId('x-depth-shortcut').addEventListener('click', () => select(cases.find(c => c.kind === 'depth-intervention')));
   select(cases.find(c => c.kind === 'editing-comparison') || cases[0]);
 })();
