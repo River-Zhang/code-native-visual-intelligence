@@ -2,7 +2,7 @@
 const resources = [
   {id: 'paper-link', url: '', label: 'arXiv'},
   {id: 'github-link', url: '', label: 'GitHub'},
-  {id: 'hf-link', url: '', label: 'Hugging Face'},
+  {id: 'hf-link', url: 'https://huggingface.co/datasets/RiverZ/CVI-Bench', label: 'Hugging Face'},
 ];
 for (const resource of resources) {
   if (resource.url.startsWith('https://')) {
