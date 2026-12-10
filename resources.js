@@ -1,6 +1,6 @@
 // Set a resource URL when its public release is available.
 const resources = [
-  {id: 'paper-link', url: '', label: 'arXiv'},
+  {id: 'paper-link', url: 'https://arxiv.org/abs/2612.14575', label: 'arXiv:2612.14575'},
   {id: 'github-link', url: 'https://github.com/River-Zhang/cvi-base-harness', label: 'GitHub'},
   {id: 'hf-link', url: 'https://huggingface.co/datasets/RiverZ/CVI-Bench', label: 'Hugging Face'},
 ];
